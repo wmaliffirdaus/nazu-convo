@@ -510,7 +510,7 @@ body.is-open .card { visibility: visible; }
 }
 .still__bars img {
   width: 100%;
-  aspect-ratio: 1920 / 1106;
+  aspect-ratio: 1920 / 1095;
   object-fit: cover;
   filter: sepia(.18) saturate(.85) contrast(1.05);
 }
