@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Nazu — Convocation</title>
+  <meta name="description" content="A little digital keepsake for Nazu's convocation day.">
+  <meta name="theme-color" content="#f4ede1">
+  <meta name="robots" content="noindex">
+
+  <!-- Link preview (WhatsApp / Telegram / iMessage) -->
+  <meta property="og:title" content="For Nazu, on her convocation day">
+  <meta property="og:description" content="A little keepsake — tap to open.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/convo-portrait.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-sealed">
+
+  <!-- Ambient layers -->
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 1 · The envelope -->
+  <section class="envelope" id="envelope" aria-label="Your card">
+    <div class="envelope__paper">
+      <p class="envelope__eyebrow">A little keepsake</p>
+      <p class="envelope__to">for <em>Nazurah</em></p>
+
+      <button class="seal" id="seal" type="button" aria-label="Open your card">
+        <svg class="seal__svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stop-color="#d9bf86"/>
+              <stop offset=".55" stop-color="#b08f52"/>
+              <stop offset="1" stop-color="#7d6232"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#wax)" d="M60 4c9 0 12 6 20 8s15-1 20 6 0 13 4 21 10 11 10 21-6 13-10 21-1 15-4 21-12 1-20 6-11 8-20 8-12-6-20-8-15 1-20-6 0-13-4-21S4 70 4 60s6-13 10-21 1-15 4-21 12-1 20-6S51 4 60 4Z"/>
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#f3e6c6" stroke-opacity=".45" stroke-width="1"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="#5e4822" stroke-opacity=".35" stroke-width=".8"/>
+          <text x="60" y="73" text-anchor="middle" class="seal__letter">N</text>
+        </svg>
+        <span class="seal__ring" aria-hidden="true"></span>
+      </button>
+
+      <p class="envelope__hint">tap the seal to open</p>
+    </div>
+  </section>
+
+  <!-- 2 · The card -->
+  <main class="card" id="card" aria-hidden="true">
+
+    <!-- Hero -->
+    <header class="hero">
+      <p class="eyebrow reveal">Istiadat Konvokesyen ke-26 &nbsp;·&nbsp; UTHM</p>
+
+      <h1 class="hero__title">
+        <span class="line reveal"><span>Congratulations,</span></span>
+        <span class="line line--italic reveal"><span>Nazu.</span></span>
+      </h1>
+
+      <figure class="plate reveal">
+        <div class="plate__frame">
+          <picture>
+            <source srcset="assets/img/convo-portrait.webp" type="image/webp">
+            <img src="assets/img/convo-portrait.jpg" width="1080" height="1350"
+                 alt="Nazu on stage in her graduation robe and mortarboard, smiling as she receives her scroll"
+                 class="plate__img" decoding="async">
+          </picture>
+          <span class="plate__corner plate__corner--tl" aria-hidden="true"></span>
+          <span class="plate__corner plate__corner--br" aria-hidden="true"></span>
+        </div>
+        <figcaption class="plate__caption">
+          <span>Plate Nº 01</span>
+          <span>the moment it became real</span>
+        </figcaption>
+      </figure>
+
+      <div class="scroll-cue reveal" aria-hidden="true">
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Credentials -->
+    <section class="credential">
+      <div class="ornament reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 20"><path d="M0 10h82M118 10h82" stroke="currentColor" stroke-width=".8"/><path d="M100 2l8 8-8 8-8-8z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="100" cy="10" r="1.6" fill="currentColor"/></svg>
+      </div>
+      <p class="eyebrow reveal">Conferred upon</p>
+      <h2 class="credential__name reveal">Nazurah Qaissara Ajwa<br><span>binti Mohamad Najib</span></h2>
+      <p class="credential__degree reveal">Ijazah Sarjana Muda Teknologi Maklumat dengan Kepujian</p>
+    </section>
+
+    <!-- The note -->
+    <section class="letter" aria-labelledby="letter-title">
+      <div class="letter__paper reveal">
+        <p class="eyebrow" id="letter-title">A note, from abe</p>
+        <p class="letter__body" id="message">congratulations nazu for convo, sorry abe tkleh attend. dont stop here. the world need people like u for become better. keep moving forward and always keep improving</p>
+        <p class="letter__sign">— abe</p>
+        <span class="letter__stamp" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <!-- tiny mortarboard -->
+            <path d="M32 16 6 27l26 11 26-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M16 31.5V41c0 3.5 7 7 16 7s16-3.5 16-7v-9.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M52 29.5V44" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="52" cy="46" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- The still -->
+    <section class="still" aria-label="Still from the ceremony">
+      <figure class="still__frame reveal">
+        <div class="still__bars">
+          <picture>
+            <source srcset="assets/img/convo-moment.webp" type="image/webp">
+            <img src="assets/img/convo-moment.jpg" width="1920" height="1106" loading="lazy" decoding="async"
+                 alt="Wide shot of the convocation stage as Nazu receives her scroll, with her name shown on the broadcast caption">
+          </picture>
+        </div>
+        <figcaption class="still__caption">
+          <span class="still__rec" aria-hidden="true"></span>
+          <span>Live from the hall &nbsp;·&nbsp; Scene 26</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Closing -->
+    <footer class="closing">
+      <p class="closing__line reveal">This is only <em>chapter one.</em></p>
+      <button class="cap-toss reveal" id="capToss" type="button">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16 6 27l26 11 26-11z" fill="currentColor"/><path d="M16 31.5V41c0 3.5 7 7 16 7s16-3.5 16-7v-9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M52 29.5V44" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="46" r="2.4" fill="currentColor"/></svg>
+        <span>Toss your cap</span>
+      </button>
+      <p class="closing__small reveal">made with care, for Nazu</p>
+    </footer>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
