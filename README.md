@@ -2,6 +2,9 @@
 
 A small, mobile-first digital card for Nazu's convocation (Istiadat Konvokesyen ke-26, UTHM).
 
+**Theme:** white lilies 🌸 — hand-drawn SVG lilies frame the envelope, photo, note and ending,
+blooming petal by petal as they come into view, while loose lily petals drift down the page.
+
 **Experience:** a sealed envelope → tap the gold wax seal → the card opens with a burst of gold flecks →
 the photo is revealed like a film plate → her name and degree → abe's note writes itself word by word →
 a cinematic still from the hall → "Toss your cap" for a confetti finale.
@@ -14,7 +17,8 @@ No frameworks, no build step: plain HTML, CSS and JavaScript (~25 KB of code, pl
 .
 ├── index.html                 # page markup + the message (kept exactly as written)
 ├── css/style.css              # palette, typography, animations
-├── js/main.js                 # envelope, scroll reveals, gold dust, confetti
+├── js/lilies.js               # lily illustrations (bloom, bud, leaf) + arrangements
+├── js/main.js                 # envelope, scroll reveals, falling petals, confetti
 ├── assets/
 │   ├── favicon.svg
 │   └── img/
@@ -49,6 +53,8 @@ python3 -m http.server 8000
 
 - **Message:** `index.html` → `#message`. The script only wraps words for the animation; it never changes the text.
 - **Colours:** CSS variables at the top of `css/style.css`.
+- **Lilies:** add `<div class="lilies" data-spray="corner|sprig|bouquet|divider"></div>` anywhere and position it in CSS
+  (see the *Lilies* section of `css/style.css`). Shapes and colours live in `js/lilies.js`.
 - **Photo crop:** `.plate__img { object-position }` in `css/style.css`.
 
 Respects `prefers-reduced-motion` (animations are turned off for people who ask for less motion).

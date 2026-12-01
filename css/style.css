@@ -26,7 +26,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -38,6 +38,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.is-sealed { overflow: hidden; }
@@ -55,7 +56,7 @@ button { font: inherit; color: inherit; }
   height: 100%;
   pointer-events: none;
 }
-#dust { z-index: 1; }
+#dust { z-index: 35; } /* petals drift above the envelope and card */
 #confetti { z-index: 50; }
 
 .grain {
@@ -97,6 +98,7 @@ button { font: inherit; color: inherit; }
   position: fixed;
   inset: 0;
   z-index: 30;
+  overflow: hidden;
   display: grid;
   place-items: center;
   padding: var(--gutter);
@@ -253,6 +255,7 @@ body.is-opening .envelope {
   visibility: hidden;
 }
 body.is-open .card { visibility: visible; }
+.card { overflow-x: clip; overflow-y: visible; }
 
 /* Scroll-triggered reveal */
 .reveal {
@@ -345,8 +348,10 @@ body.is-open .card { visibility: visible; }
 
 .plate__caption {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: .15rem;
   margin-top: .8rem;
   font-size: .64rem;
   letter-spacing: .22em;
@@ -382,7 +387,7 @@ body.is-open .card { visibility: visible; }
 /* ---------- Credential ---------- */
 
 .credential {
-  padding: 4rem 0 3rem;
+  padding: 1.5rem 0 3rem;
   text-align: center;
 }
 .ornament {
@@ -421,7 +426,7 @@ body.is-open .card { visibility: visible; }
 
 .letter__paper {
   position: relative;
-  padding: clamp(2rem, 8vw, 3rem) clamp(1.5rem, 7vw, 2.75rem) 2.5rem;
+  padding: clamp(3.4rem, 12vw, 4.2rem) clamp(1.5rem, 7vw, 2.75rem) 3.2rem;
   background:
     linear-gradient(180deg, #fbf7ef 0%, #f6efe2 100%);
   border: 1px solid rgba(176, 143, 82, .3);
@@ -588,6 +593,111 @@ body.is-open .card { visibility: visible; }
   font-style: italic;
   font-size: .95rem;
   color: var(--muted);
+}
+
+/* ==========================================================================
+   Lilies
+   ========================================================================== */
+
+.lilies {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.lilies svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(70, 60, 30, .12));
+  transform-origin: var(--sway-origin, 0% 100%);
+}
+.lilies.is-blooming svg {
+  animation: sway 7s ease-in-out 3s infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-1.2deg); }
+  to   { transform: rotate(1.4deg); }
+}
+
+/* stems draw, leaves and buds unfurl, petals open */
+.lilies .stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease) var(--bd, 0s);
+}
+.lilies .leaf,
+.lilies .bud {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(.1, 0);
+  opacity: 0;
+  transition: transform 1.3s var(--ease-out), opacity .8s ease;
+  transition-delay: var(--bd, 0s);
+}
+.lilies .tepal {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(.12, .06);
+  opacity: 0;
+  transition: transform 1.8s var(--ease-out), opacity .9s ease;
+  transition-delay: calc(var(--bd, 0s) + var(--td, 0s));
+}
+.lilies .stamens {
+  opacity: 0;
+  transition: opacity 1.2s ease calc(var(--bd, 0s) + .9s);
+}
+.lilies .ribbon {
+  opacity: 0;
+  transition: opacity 1.2s ease 1.6s;
+}
+.lilies .bloom { transition: none; }
+
+.lilies.is-blooming .stem { stroke-dashoffset: 0; }
+.lilies.is-blooming .leaf,
+.lilies.is-blooming .bud,
+.lilies.is-blooming .tepal { transform: none; opacity: 1; }
+.lilies.is-blooming .stamens,
+.lilies.is-blooming .ribbon { opacity: 1; }
+
+/* — placements — */
+
+/* envelope: top-left grows down-right, bottom-right grows up-left */
+.lilies--env-tl { top: -48px; left: -34px; width: 50%; transform: scaleY(-1); }
+.lilies--env-br { bottom: -44px; right: -34px; width: 52%; transform: scaleX(-1); }
+.lilies--env-bl { bottom: 12px; left: 6px; width: 30%; opacity: .9; }
+
+/* hero */
+.lilies--hero-top {
+  position: relative;
+  width: 150px;
+  margin: 0 auto 1rem;
+}
+.plate { position: relative; }
+.lilies--plate-tr { top: -54px; right: -40px; width: 52%; transform: scale(-1, -1); }
+.lilies--plate-bl { bottom: -34px; left: -42px; width: 54%; }
+
+/* credentials */
+.lilies--divider {
+  position: relative;
+  width: 210px;
+  margin: 0 auto 1.4rem;
+}
+
+/* letter */
+.lilies--letter-tl { top: -42px; left: -18px; width: 58%; }
+.lilies--letter-br { bottom: -30px; left: -10px; width: 40%; transform: rotate(-4deg); opacity: .95; }
+
+/* still */
+.still__frame { position: relative; }
+.lilies--still { top: -46px; right: 10px; width: 50%; transform: scaleX(-1); --sway-origin: 0% 100%; }
+
+/* closing bouquet */
+.lilies--bouquet {
+  position: relative;
+  width: min(74%, 300px);
+  margin: 0 auto 1.2rem;
+  --sway-origin: 50% 100%;
 }
 
 /* ---------- Larger screens: a touch more air ---------- */

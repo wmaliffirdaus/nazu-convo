@@ -10,7 +10,7 @@
 
   <!-- Link preview (WhatsApp / Telegram / iMessage) -->
   <meta property="og:title" content="For Nazu, on her convocation day">
-  <meta property="og:description" content="A little keepsake — tap to open.">
+  <meta property="og:description" content="A little keepsake, with lilies — tap to open.">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta property="og:type" content="website">
 
@@ -30,6 +30,8 @@
   <!-- 1 · The envelope -->
   <section class="envelope" id="envelope" aria-label="Your card">
     <div class="envelope__paper">
+      <div class="lilies lilies--env-tl" data-spray="corner" aria-hidden="true"></div>
+      <div class="lilies lilies--env-br" data-spray="corner" aria-hidden="true"></div>
       <p class="envelope__eyebrow">A little keepsake</p>
       <p class="envelope__to">for <em>Nazurah</em></p>
 
@@ -51,6 +53,7 @@
       </button>
 
       <p class="envelope__hint">tap the seal to open</p>
+      <div class="lilies lilies--env-bl" data-spray="sprig" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -59,6 +62,7 @@
 
     <!-- Hero -->
     <header class="hero">
+      <div class="lilies lilies--hero-top reveal" data-spray="divider" aria-hidden="true"></div>
       <p class="eyebrow reveal">Istiadat Konvokesyen ke-26 &nbsp;·&nbsp; UTHM</p>
 
       <h1 class="hero__title">
@@ -77,6 +81,8 @@
           <span class="plate__corner plate__corner--tl" aria-hidden="true"></span>
           <span class="plate__corner plate__corner--br" aria-hidden="true"></span>
         </div>
+        <div class="lilies lilies--plate-tr" data-spray="corner" aria-hidden="true"></div>
+        <div class="lilies lilies--plate-bl" data-spray="corner" aria-hidden="true"></div>
         <figcaption class="plate__caption">
           <span>Plate Nº 01</span>
           <span>the moment it became real</span>
@@ -90,9 +96,7 @@
 
     <!-- Credentials -->
     <section class="credential">
-      <div class="ornament reveal" aria-hidden="true">
-        <svg viewBox="0 0 200 20"><path d="M0 10h82M118 10h82" stroke="currentColor" stroke-width=".8"/><path d="M100 2l8 8-8 8-8-8z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="100" cy="10" r="1.6" fill="currentColor"/></svg>
-      </div>
+      <div class="lilies lilies--divider reveal" data-spray="divider" aria-hidden="true"></div>
       <p class="eyebrow reveal">Conferred upon</p>
       <h2 class="credential__name reveal">Nazurah Qaissara Ajwa<br><span>binti Mohamad Najib</span></h2>
       <p class="credential__degree reveal">Ijazah Sarjana Muda Teknologi Maklumat dengan Kepujian</p>
@@ -101,6 +105,8 @@
     <!-- The note -->
     <section class="letter" aria-labelledby="letter-title">
       <div class="letter__paper reveal">
+        <div class="lilies lilies--letter-tl" data-spray="sprig" aria-hidden="true"></div>
+        <div class="lilies lilies--letter-br" data-spray="sprig" aria-hidden="true"></div>
         <p class="eyebrow" id="letter-title">A note, from abe</p>
         <p class="letter__body" id="message">congratulations nazu for convo, sorry abe tkleh attend. dont stop here. the world need people like u for become better. keep moving forward and always keep improving</p>
         <p class="letter__sign">— abe</p>
@@ -119,6 +125,7 @@
     <!-- The still -->
     <section class="still" aria-label="Still from the ceremony">
       <figure class="still__frame reveal">
+        <div class="lilies lilies--still" data-spray="sprig" aria-hidden="true"></div>
         <div class="still__bars">
           <picture>
             <source srcset="assets/img/convo-moment.webp" type="image/webp">
@@ -135,6 +142,7 @@
 
     <!-- Closing -->
     <footer class="closing">
+      <div class="lilies lilies--bouquet reveal" data-spray="bouquet" aria-hidden="true"></div>
       <p class="closing__line reveal">This is only <em>chapter one.</em></p>
       <button class="cap-toss reveal" id="capToss" type="button">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16 6 27l26 11 26-11z" fill="currentColor"/><path d="M16 31.5V41c0 3.5 7 7 16 7s16-3.5 16-7v-9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M52 29.5V44" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="46" r="2.4" fill="currentColor"/></svg>
@@ -146,6 +154,7 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
 
+  <script src="js/lilies.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
